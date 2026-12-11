@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кошик — ІМПУЛЬС</title>
+  <style>
+    :root { --bg:#f6f6f0; --surface:#fff; --ink:#111311; --muted:#666c65; --line:#e2e4dc; --dark:#151915; --lime:#d8f348; --lime-h:#cbe638; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.45; }
+    a { color:inherit; text-decoration:none; }
+    button { font-family:inherit; }
+    .header { position:sticky; top:0; z-index:40; background:rgba(246,246,240,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .header-in { max-width:1180px; margin:0 auto; height:64px; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .logo { display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:16px; letter-spacing:.04em; text-transform:uppercase; }
+    .logo-badge { width:24px; height:24px; border-radius:6px; background:var(--lime); display:inline-flex; align-items:center; justify-content:center; }
+    .nav { display:flex; gap:24px; font-size:13px; color:var(--muted); }
+    .nav a:hover { color:var(--ink); }
+    .cart-pill { display:inline-flex; align-items:center; gap:8px; padding:7px 14px; border-radius:999px; background:var(--surface); border:1px solid var(--line); font-size:13px; font-weight:600; }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 24px 64px; }
+    .back { display:inline-block; font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+    .back:hover { color:var(--ink); }
+    .crumb { font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+    .title { font-size:clamp(28px,3.4vw,38px); font-weight:800; letter-spacing:-.025em; }
+    .sub { font-size:11px; color:var(--muted); margin-bottom:20px; }
+    .empty { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:56px 24px; text-align:center; min-height:310px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .empty-ico { width:44px; height:44px; border-radius:10px; background:var(--lime); display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; }
+    .empty-t { font-size:18px; font-weight:800; margin-bottom:6px; }
+    .empty-s { font-size:12.5px; color:var(--muted); margin-bottom:20px; }
+    .btn-lime { display:inline-flex; align-items:center; justify-content:center; gap:6px; background:var(--lime); color:var(--ink); font-size:13px; font-weight:700; padding:10px 18px; border-radius:8px; border:none; cursor:pointer; }
+    .btn-lime:hover { background:var(--lime-h); }
+    .layout { display:grid; grid-template-columns:1.55fr .85fr; gap:20px; align-items:start; }
+    .list { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:12px; }
+    .row { display:grid; grid-template-columns:72px 1fr auto; gap:14px; align-items:center; padding:10px; border-radius:12px; background:var(--bg); }
+    .thumb { width:72px; height:58px; border-radius:9px; background:#ebe9e1; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:var(--muted); }
+    .qty { display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:3px 6px; }
+    .qty button { width:22px; height:22px; border:none; background:none; cursor:pointer; font-weight:700; font-size:14px; }
+    .del { border:none; background:none; color:var(--muted); font-size:11.5px; cursor:pointer; margin-left:8px; }
+    .summary { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px; }
+    .s-row { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:10px; }
+    .s-tot { display:flex; justify-content:space-between; font-size:16px; font-weight:800; padding-top:12px; border-top:1px solid var(--line); margin-bottom:16px; }
+    .toast { position:fixed; bottom:20px; right:20px; background:var(--dark); color:#fff; padding:10px 15px; border-radius:10px; font-size:12.5px; font-weight:600; opacity:0; transform:translateY(8px); transition:.2s; pointer-events:none; z-index:60; }
+    .toast.show { opacity:1; transform:translateY(0); }
+    @media (max-width:850px) { .layout{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-in">
+      <a href="index.html" class="logo">
+        <span class="logo-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+        <span>ІМПУЛЬС</span>
+      </a>
+      <nav class="nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="catalog.html#perks">Доставка</a>
+        <a href="catalog.html#perks">Гарантія</a>
+      </nav>
+      <a href="cart.html" class="cart-pill">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cart-label">Кошик · 0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <a href="catalog.html" class="back">&larr; До каталогу</a>
+    <div class="crumb">ВАШЕ ЗАМОВЛЕННЯ</div>
+    <h1 class="title">Кошик</h1>
+    <p class="sub" id="sub">0 товарів у кошику</p>
+    <div id="content"></div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      { id:'pulse-k75', title:'Pulse K75', cat:'клавіатури', price:3499 },
+      { id:'wave-anc', title:'Wave ANC', cat:'аудіо', price:4299 },
+      { id:'glide-x1', title:'Glide X1', cat:'миші', price:1699 },
+      { id:'frame-q27', title:'Frame Q27', cat:'монітори', price:10999 },
+      { id:'link-dock-7', title:'Link Dock 7', cat:'аксесуари', price:1899 },
+      { id:'mini-beat', title:'Mini Beat', cat:'аудіо', price:2199 }
+    ];
+    let toastTimer;
+    const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴';
+    const getCart = () => JSON.parse(localStorage.getItem('impuls_cart') || '[]');
+    const setCart = c => { localStorage.setItem('impuls_cart', JSON.stringify(c)); renderCart(); };
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function changeQty(id, d) {
+      const c = getCart(), i = c.findIndex(x => x.id === id);
+      if (i < 0) return; c[i].qty += d; if (c[i].qty <= 0) c.splice(i, 1); setCart(c);
+    }
+    function removeItem(id) { setCart(getCart().filter(x => x.id !== id)); }
+    function checkout() { localStorage.removeItem('impuls_cart'); renderCart(); toast('Замовлення оформлено!'); }
+    function renderCart() {
+      const c = getCart(), qty = c.reduce((s, x) => s + x.qty, 0);
+      document.getElementById('cart-label').textContent = `Кошик · ${qty}`;
+      document.getElementById('sub').textContent = `${qty} товарів у кошику`;
+      const box = document.getElementById('content');
+      if (!c.length) {
+        box.innerHTML = `<div class="empty"><div class="empty-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h2 class="empty-t">Кошик поки порожній</h2><p class="empty-s">Додай гаджети з каталогу — вони з'являться тут.</p><a href="catalog.html" class="btn-lime">До каталогу &rarr;</a></div>`;
+        return;
+      }
+      let sum = 0;
+      const rows = c.map(x => {
+        const p = PRODUCTS.find(m => m.id === x.id); if (!p) return '';
+        const line = p.price * x.qty; sum += line;
+        return `<div class="row"><div class="thumb">${p.title.slice(0,2).toUpperCase()}</div><div><div style="font-size:10px;color:#8b9189">${p.cat}</div><div style="font-size:15px;font-weight:700">${p.title}</div><div style="font-size:11.5px;color:#666c65">${fmt(p.price)} за шт.</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:800;margin-bottom:6px">${fmt(line)}</div><div class="qty"><button type="button" onclick="changeQty('${p.id}',-1)">&minus;</button><span style="font-size:12.5px;font-weight:700">${x.qty}</span><button type="button" onclick="changeQty('${p.id}',1)">+</button></div><button type="button" class="del" onclick="removeItem('${p.id}')">Видалити</button></div></div>`;
+      }).join('');
+      box.innerHTML = `<div class="layout"><div class="list">${rows}</div><aside class="summary"><h2 style="font-size:15px;font-weight:700;margin-bottom:14px">Підсумок замовлення</h2><div class="s-row"><span>Товари (${qty})</span><span>${fmt(sum)}</span></div><div class="s-row"><span>Доставка по Україні</span><span>Безкоштовно</span></div><div class="s-tot"><span>Разом до сплати</span><span>${fmt(sum)}</span></div><button type="button" class="btn-lime" style="width:100%" onclick="checkout()">Оформити замовлення &rarr;</button></aside></div>`;
+    }
+    renderCart();
+  </script>
+</body>
+</html>
